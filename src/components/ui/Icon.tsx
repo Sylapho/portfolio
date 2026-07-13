@@ -1,5 +1,6 @@
 export type IconName =
   | 'arrow'
+  | 'close'
   | 'code'
   | 'contact'
   | 'download'
@@ -10,6 +11,7 @@ export type IconName =
   | 'linkedin'
   | 'mail'
   | 'moon'
+  | 'preview'
   | 'project'
   | 'skill'
   | 'sun';
@@ -21,6 +23,7 @@ export interface IconProps {
 
 const iconPaths: Record<IconName, React.ReactNode> = {
   arrow: <path d="M5 12h14m-5-5 5 5-5 5" />,
+  close: <path d="m6 6 12 12M18 6 6 18" />,
   code: <path d="m8 9-3 3 3 3m8-6 3 3-3 3m-3-9-2 12" />,
   contact: (
     <>
@@ -58,6 +61,12 @@ const iconPaths: Record<IconName, React.ReactNode> = {
     </>
   ),
   moon: <path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z" />,
+  preview: (
+    <>
+      <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" />
+      <circle cx="12" cy="12" r="2.5" />
+    </>
+  ),
   project: (
     <>
       <rect x="3" y="4" width="18" height="16" rx="2" />

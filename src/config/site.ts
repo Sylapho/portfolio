@@ -5,12 +5,10 @@ export const siteConfig = {
   role: 'Développeur fullstack',
   siteUrl: 'https://arthurdubos.fr',
   githubUrl: 'https://github.com/Sylapho',
-  // TODO: renseigner l’URL publique du profil LinkedIn d’Arthur.
-  linkedinUrl: '',
-  // TODO: renseigner l’adresse e-mail professionnelle à afficher.
-  email: '',
-  cvPath: '/cv/arthur-dubos-cv.pdf',
-  cvAvailable: false,
+  linkedinUrl: 'https://www.linkedin.com/in/arthur-dubos/',
+  email: 'arthur.dubos23@gmail.com',
+  cvPath: '/cv/arthur-dubos-cv-ats.pdf',
+  cvAvailable: true,
   headline: 'Je développe des applications web complètes, de l’interface au déploiement.',
   introduction:
     'J’accorde une attention particulière à la maintenabilité, à la sécurité et aux contraintes concrètes de la mise en production.',

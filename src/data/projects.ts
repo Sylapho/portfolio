@@ -57,7 +57,7 @@ export const projects = [
     status: 'production-active',
     statusLabel: 'Déployé en production · développement actif',
     statusDescription:
-      'La boutique, le back-office et l’API sont déployés et leurs contrôles de disponibilité répondent. Au 12 juillet 2026, aucun article n’est toutefois publié dans le catalogue public ; Stripe et Resend sont configurés, mais aucun paiement ni envoi d’e-mail réel n’a été déclenché pendant cet audit.',
+      'Le projet est en production et continue d’évoluer avec de nouvelles fonctionnalités et améliorations.',
     challenges: [
       {
         title: 'Préserver l’intégrité des commandes et des stocks',

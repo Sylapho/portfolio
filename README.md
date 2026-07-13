@@ -149,7 +149,8 @@ sobres et ne doivent pas servir à remplir artificiellement la page.
 
 ## Ajouter le CV
 
-1. déposer le fichier final sous `public/cv/arthur-dubos-cv.pdf` ;
+1. générer le PDF final sous `public/cv/arthur-dubos-cv-ats.pdf` avec
+   `scripts/build_cv.py` ;
 2. vérifier son poids, son accessibilité et ses métadonnées ;
 3. passer `cvAvailable` à `true` dans `src/config/site.ts` ;
 4. tester le téléchargement dans le build de production.

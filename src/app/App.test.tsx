@@ -35,15 +35,20 @@ describe('portfolio', () => {
     );
   });
 
-  it('utilise les liens centralisés et ne crée aucun lien LinkedIn factice', () => {
+  it('utilise les liens professionnels et le CV centralisés', () => {
     render(<App />);
 
     const githubLinks = screen.getAllByRole('link', { name: /github/i });
     expect(githubLinks.length).toBeGreaterThan(0);
     githubLinks.forEach((link) => expect(link).toHaveAttribute('href', siteConfig.githubUrl));
 
-    expect(siteConfig.linkedinUrl).toBe('');
-    expect(screen.queryByRole('link', { name: /linkedin/i })).not.toBeInTheDocument();
+    const linkedinLinks = screen.getAllByRole('link', { name: /linkedin/i });
+    linkedinLinks.forEach((link) => expect(link).toHaveAttribute('href', siteConfig.linkedinUrl));
+
+    expect(screen.getByRole('link', { name: /télécharger mon cv/i })).toHaveAttribute(
+      'href',
+      siteConfig.cvPath,
+    );
   });
 
   it('navigue vers une section, met à jour l’URL et déplace le focus', async () => {
