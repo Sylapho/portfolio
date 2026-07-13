@@ -1,0 +1,30 @@
+# Dependencies and generated artifacts
+node_modules/
+dist/
+coverage/
+.vite/
+*.tsbuildinfo
+.pnpm-store/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Editors and operating systems
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+.agents
+
+# Local tooling
+*.local

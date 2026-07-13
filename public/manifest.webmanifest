@@ -1,0 +1,19 @@
+{
+  "name": "Portfolio d'Arthur Dubos",
+  "short_name": "Arthur Dubos",
+  "description": "Portfolio professionnel d'Arthur Dubos, développeur fullstack.",
+  "lang": "fr-FR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b0b0d",
+  "theme_color": "#b91c1c",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+:root {
+  --font-sans:
+    Geist, Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'Fragment Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --content-width: 76rem;
+  --page-padding: clamp(1rem, 4vw, 2.5rem);
+  --section-spacing: clamp(5rem, 11vw, 9rem);
+  --radius-sm: 0.65rem;
+  --radius-md: 0.9rem;
+  --radius-lg: 1.25rem;
+
+  --background: #0c0c0e;
+  --surface: #121215;
+  --surface-raised: #18181c;
+  --surface-muted: #161619;
+  --surface-hover: #202026;
+  --text-primary: #f6f3f4;
+  --text-secondary: #c1babc;
+  --text-tertiary: #928a8d;
+  --accent: #ff5263;
+  --accent-hover: #ff6d7b;
+  --accent-text: #ff7180;
+  --on-accent: #21070a;
+  --success: #70d499;
+  --border: #28272b;
+  --border-strong: #3a383e;
+  --grid-line: rgb(255 255 255 / 0.025);
+  --active-background: rgb(255 82 99 / 0.12);
+  --tag-background: #19181c;
+  --learning-background: rgb(255 82 99 / 0.035);
+  --learning-border: rgb(255 113 128 / 0.35);
+  --visual-background: #0f0f12;
+  --contact-background: #111114;
+  --dock-background: rgb(17 17 20 / 0.9);
+  --illustration-stroke: rgb(235 226 229 / 0.25);
+  --illustration-surface: rgb(18 18 21 / 0.92);
+  --illustration-muted: rgb(255 255 255 / 0.035);
+  --shadow-card: 0 2rem 5rem rgb(0 0 0 / 0.28);
+  --shadow-dock: 0 1rem 3rem rgb(0 0 0 / 0.35);
+  --focus: #ff7180;
+
+  color-scheme: dark;
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+:root[data-theme='light'] {
+  --background: #f7f5f2;
+  --surface: #fdfcfb;
+  --surface-raised: #ffffff;
+  --surface-muted: #f1eeeb;
+  --surface-hover: #ebe7e4;
+  --text-primary: #1c1819;
+  --text-secondary: #524b4d;
+  --text-tertiary: #746b6d;
+  --accent: #b81e31;
+  --accent-hover: #9f1728;
+  --accent-text: #a7192c;
+  --on-accent: #ffffff;
+  --success: #147a43;
+  --border: #ded9d6;
+  --border-strong: #c9c1bd;
+  --grid-line: rgb(30 24 25 / 0.045);
+  --active-background: rgb(184 30 49 / 0.09);
+  --tag-background: #f5f1ee;
+  --learning-background: #f8efef;
+  --learning-border: rgb(167 25 44 / 0.34);
+  --visual-background: #eeeae6;
+  --contact-background: #f0ece8;
+  --dock-background: rgb(255 255 255 / 0.92);
+  --illustration-stroke: rgb(67 51 55 / 0.28);
+  --illustration-surface: rgb(255 255 255 / 0.92);
+  --illustration-muted: rgb(70 44 50 / 0.045);
+  --shadow-card: 0 2rem 5rem rgb(70 48 53 / 0.12);
+  --shadow-dock: 0 1rem 3rem rgb(70 48 53 / 0.14);
+  --focus: #991426;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+  scroll-behavior: smooth;
+  scroll-padding-block: 2rem 7rem;
+}
+
+body {
+  background: var(--background);
+  color: var(--text-primary);
+  margin: 0;
+  min-width: 0;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease;
+}
+
+body,
+button,
+a {
+  font-family: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+main:focus,
+section[tabindex='-1']:focus,
+main:focus-visible,
+section[tabindex='-1']:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

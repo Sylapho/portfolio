@@ -1,0 +1,64 @@
+.illustration {
+  color: var(--illustration-stroke);
+  height: auto;
+  max-width: 43rem;
+  overflow: visible;
+  width: 100%;
+}
+
+.frame {
+  fill: var(--illustration-surface);
+  stroke: currentColor;
+}
+
+.muted {
+  fill: var(--illustration-muted);
+  stroke: currentColor;
+}
+
+.line,
+.connector {
+  fill: none;
+  stroke: currentColor;
+}
+
+.connector {
+  stroke-dasharray: 7 9;
+}
+
+.accent {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.accentLine {
+  fill: none;
+  stroke: var(--accent);
+}
+
+.windowPrimary {
+  animation: drift 8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.windowSecondary {
+  animation: drift 10s ease-in-out -3s infinite reverse;
+  transform-origin: center;
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .windowPrimary,
+  .windowSecondary {
+    animation: none;
+  }
+}
