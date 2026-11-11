@@ -1,0 +1,136 @@
+---
+import { illustrativeOrder, renderPreparationTicket } from '../lib/ticket';
+
+interface Props {
+  /** « compact » : petite carte (scène du hero). « full » : ticket lisible avec légende détaillée. */
+  variant?: 'full' | 'compact';
+  /** Animation d'impression liée au défilement (désactivée en mouvement réduit). */
+  animated?: boolean;
+}
+
+const { variant = 'full', animated = false } = Astro.props;
+const lines = renderPreparationTicket(illustrativeOrder);
+const items = illustrativeOrder.items
+  .map((item) => `${item.quantity} ${item.name}`.toLowerCase())
+  .join(', ');
+---
+
+<figure
+  class:list={['receipt', `receipt--${variant}`]}
+  data-animated={animated ? 'true' : undefined}
+>
+  <div class="paper">
+    <p class="visually-hidden">
+      Ticket de préparation de la commande {illustrativeOrder.orderNumber},{' '}
+      {illustrativeOrder.terminal}, à {illustrativeOrder.time} : {items}.
+    </p>
+    <pre aria-hidden="true">{
+      lines.map((line) => (
+        <span class:list={['line', line.emphasis]}>{line.text || ' '}</span>
+      ))
+    }</pre>
+  </div>
+  <figcaption>
+    {variant === 'full'
+      ? 'Illustration : ticket reconstitué d’après le moteur d’impression du dépôt, commande fictive.'
+      : 'Ticket reconstitué, commande fictive'}
+  </figcaption>
+</figure>
+
+<style>
+  .receipt {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-3);
+  }
+
+  .paper {
+    --tooth: 0.45rem;
+    width: min(100%, calc(42ch + 2 * var(--space-5)));
+    padding: var(--space-5) var(--space-5) var(--space-6);
+    background: var(--thermal-paper);
+    color: var(--thermal-ink);
+    font-family: var(--font-ticket);
+    font-size: clamp(0.62rem, 2.55vw, 0.85rem);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.45;
+    filter: drop-shadow(0 18px 24px rgb(0 0 0 / 0.35));
+    /* Bord inférieur déchiré par la coupe de l'imprimante. */
+    mask:
+      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom /
+        calc(2 * var(--tooth)) var(--tooth) repeat-x,
+      linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat;
+  }
+
+  pre {
+    font: inherit;
+    white-space: pre;
+    overflow: hidden;
+  }
+
+  .line {
+    display: block;
+  }
+
+  .bold {
+    font-weight: 700;
+  }
+
+  .double {
+    font-weight: 700;
+    font-size: 2em;
+    line-height: 1.2;
+  }
+
+  figcaption {
+    max-width: 36ch;
+    color: var(--samhain-muted);
+    font-size: var(--step--1);
+    text-align: center;
+  }
+
+  /* Variante compacte : le ticket est réduit à l'échelle, la police reste nette. */
+  .receipt--compact .paper {
+    width: 100%;
+    padding: 0.8rem 0.7rem 1.1rem;
+    font-size: clamp(0.3rem, 1.05vw, 0.42rem);
+    filter: drop-shadow(0 14px 18px rgb(0 0 0 / 0.3));
+  }
+
+  .receipt--compact figcaption {
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-muted);
+    font-size: 0.7rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  @media (min-width: 64rem) {
+    .receipt--compact .paper {
+      font-size: 0.42rem;
+    }
+  }
+
+  /* L'imprimante « sort » le ticket quand il entre dans la fenêtre. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      [data-animated='true'] .paper {
+        animation: print linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 40%;
+      }
+    }
+  }
+
+  @keyframes print {
+    from {
+      clip-path: inset(0 0 100% 0);
+      translate: 0 -2rem;
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+      translate: 0 0;
+    }
+  }
+</style>

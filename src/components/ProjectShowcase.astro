@@ -1,0 +1,316 @@
+---
+import { Picture } from 'astro:assets';
+
+import boDashboard from '../assets/projects/cocottes/backoffice-dashboard-desktop.png';
+import shopCheckout from '../assets/projects/cocottes/shop-checkout-desktop.png';
+import { projectPath, titleTransitionName } from '../lib/projects';
+import type { CaseStudy } from '../types/content';
+
+import Device from './Device.astro';
+import Icon from './Icon.astro';
+import Receipt from './Receipt.astro';
+
+interface Props {
+  study: CaseStudy;
+}
+
+const { study } = Astro.props;
+const href = projectPath(study);
+const titleId = `showcase-${study.slug}`;
+const site = study.links.find((link) => !link.href.startsWith('https://github.com/'));
+const repo = study.links.find((link) => link.href.startsWith('https://github.com/'));
+---
+
+<article
+  class:list={['showcase', `showcase--${study.theme}`, 'reveal']}
+  aria-labelledby={titleId}
+  data-surface={study.theme}
+>
+  <div class="text">
+    <p class="state">
+      <span class:list={['dot', { 'dot--live': study.status.ongoing }]}></span>
+      {study.status.label} {study.status.detail}
+    </p>
+    <h3 class="title" id={titleId} style={`view-transition-name: ${titleTransitionName(study)}`}>
+      {study.title}
+    </h3>
+    <p class="tagline">{study.tagline}</p>
+
+    <dl class="facts">
+      {study.keyFacts.map((fact) => (
+        <div class="fact">
+          <dt>{fact.term}</dt>
+          <dd>{fact.detail}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <ul class="links" role="list">
+      <li>
+        <a class="button button--panel" href={href}>
+          Lire l’étude de cas<span class="visually-hidden"> : {study.title}</span>
+          <Icon name="arrow" />
+        </a>
+      </li>
+      {site && (
+        <li>
+          <a class="button button--outline" href={site.href}>
+            {site.label}
+            <Icon name="external" />
+          </a>
+        </li>
+      )}
+      {repo && (
+        <li>
+          <a class="button button--outline" href={repo.href}>
+            <Icon name="github" />
+            {repo.label}
+            <span class="visually-hidden"> de {study.title}</span>
+          </a>
+        </li>
+      )}
+    </ul>
+  </div>
+
+  <div class="visual" aria-hidden="true">
+    {study.theme === 'cocottes' ? (
+      <div class="devices">
+        <Device kind="browser" url="lescocottesdediane.fr/admin" class="device-back">
+          <Picture
+            src={boDashboard}
+            alt=""
+            formats={['avif', 'webp']}
+            widths={[480, 720, 960]}
+            sizes="(min-width: 64rem) 32rem, 85vw"
+            loading="lazy"
+          />
+        </Device>
+        <Device kind="browser" url="lescocottesdediane.fr/checkout" class="device-front">
+          <Picture
+            src={shopCheckout}
+            alt=""
+            formats={['avif', 'webp']}
+            widths={[400, 640]}
+            sizes="(min-width: 64rem) 22rem, 60vw"
+            loading="lazy"
+          />
+        </Device>
+      </div>
+    ) : (
+      <div class="printer">
+        <span class="slot" />
+        <Receipt animated />
+      </div>
+    )}
+  </div>
+</article>
+
+<style>
+  .showcase {
+    --panel-bg: var(--color-surface);
+    --panel-ink: var(--color-text);
+    --panel-muted: var(--color-muted);
+    --panel-accent: var(--color-accent);
+    position: relative;
+    display: grid;
+    gap: var(--space-7);
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background: var(--panel-bg);
+    color: var(--panel-ink);
+  }
+
+  .showcase--cocottes {
+    --panel-bg:
+      radial-gradient(120% 90% at 100% 0%, var(--cocottes-bg-2) 0%, transparent 60%),
+      var(--cocottes-bg);
+    --panel-ink: var(--cocottes-ink);
+    --panel-muted: var(--cocottes-muted);
+    --panel-accent: var(--cocottes-accent);
+  }
+
+  .showcase--samhain {
+    --panel-bg:
+      radial-gradient(
+        100% 80% at 100% 100%,
+        color-mix(in oklab, var(--samhain-accent) 18%, transparent) 0%,
+        transparent 60%
+      ),
+      var(--samhain-bg);
+    --panel-ink: var(--samhain-ink);
+    --panel-muted: var(--samhain-muted);
+    --panel-accent: var(--samhain-accent);
+  }
+
+  .text {
+    display: grid;
+    gap: var(--space-4);
+    align-content: center;
+  }
+
+  .state {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: var(--space-2);
+    padding: 0.3rem 0.8rem;
+    border-radius: var(--radius-pill);
+    background: rgb(255 255 255 / 0.1);
+    border: 1px solid rgb(255 255 255 / 0.16);
+    color: var(--panel-ink);
+    font-size: var(--step--1);
+    font-weight: 550;
+  }
+
+  .state .dot {
+    color: var(--panel-accent);
+  }
+
+  .state .dot--live {
+    color: #6ee7b7;
+  }
+
+  .title {
+    font-size: var(--step-4);
+    font-weight: 650;
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
+    font-stretch: 88%;
+  }
+
+  .tagline {
+    max-width: 34rem;
+    color: var(--panel-muted);
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: var(--space-2);
+    margin-block: var(--space-2);
+  }
+
+  .fact {
+    display: grid;
+    align-content: start;
+    gap: var(--space-1);
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    background: rgb(255 255 255 / 0.08);
+    border: 1px solid rgb(255 255 255 / 0.12);
+  }
+
+  .fact dt {
+    color: var(--panel-accent);
+    font-size: clamp(1rem, 0.9rem + 0.35vw, 1.2rem);
+    font-weight: 650;
+    line-height: 1.15;
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .fact dd {
+    color: var(--panel-muted);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .button--panel {
+    background: var(--panel-ink);
+    color: #12100e;
+  }
+
+  .showcase--cocottes .button--panel {
+    color: var(--cocottes-bg);
+  }
+
+  .button--panel:hover {
+    background: color-mix(in oklab, var(--panel-ink), var(--panel-accent) 25%);
+  }
+
+  .button--outline {
+    border-color: rgb(255 255 255 / 0.3);
+    color: var(--panel-ink);
+  }
+
+  .button--outline:hover {
+    border-color: rgb(255 255 255 / 0.7);
+  }
+
+  /* ---------- Visuels ---------- */
+
+  .visual {
+    position: relative;
+    min-height: 16rem;
+  }
+
+  .devices {
+    position: relative;
+    height: 100%;
+    min-height: clamp(15rem, 52vw, 24rem);
+  }
+
+  .devices :global(.device) {
+    position: absolute;
+    transition: transform var(--duration-slow) var(--ease-out);
+  }
+
+  .devices :global(.device-back) {
+    top: 0;
+    right: 0;
+    width: 88%;
+  }
+
+  .devices :global(.device-front) {
+    bottom: 0;
+    left: 0;
+    width: 62%;
+  }
+
+  .showcase:hover .devices :global(.device-back) {
+    transform: translate(0.5rem, -0.5rem);
+  }
+
+  .showcase:hover .devices :global(.device-front) {
+    transform: translate(-0.5rem, 0.5rem);
+  }
+
+  .printer {
+    display: grid;
+    justify-items: center;
+    padding-top: var(--space-2);
+  }
+
+  /* Fente de l'imprimante d'où sort le ticket. */
+  .slot {
+    position: relative;
+    display: block;
+    width: min(100%, calc(42ch + 4rem));
+    height: 0.9rem;
+    margin-bottom: -0.45rem;
+    border-radius: var(--radius-pill);
+    background: #000;
+    box-shadow: inset 0 2px 4px rgb(255 255 255 / 0.08);
+    z-index: 1;
+  }
+
+  @media (min-width: 64rem) {
+    .showcase {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      align-items: center;
+      gap: var(--space-8);
+    }
+
+    .showcase--samhain .visual {
+      order: -1;
+    }
+  }
+</style>

@@ -29,3 +29,8 @@ Thumbs.db
 # Local tooling
 *.local
 tmp/*
+# Astro and review tooling
+.astro/
+.vercel/
+.full-review/
+.ui-design/

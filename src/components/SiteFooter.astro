@@ -1,0 +1,33 @@
+---
+import { site } from '../data/site';
+---
+
+<footer class="footer wrap">
+  <p>
+    {site.name}, {site.role.toLowerCase()} en {site.region}.
+  </p>
+  <p>
+    Site statique construit avec Astro, sans traceur ni cookie.
+    <a href="https://github.com/Sylapho/portfolio">Code source de ce site</a>
+  </p>
+</footer>
+
+<style>
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-6);
+    padding-block: var(--space-6) var(--space-7);
+    border-top: 1px solid var(--color-line);
+    color: var(--color-muted);
+    font-size: var(--step--1);
+  }
+
+  .footer a {
+    display: inline-block;
+    margin-inline-start: var(--space-2);
+    padding-block: var(--space-2);
+    color: var(--color-text);
+  }
+</style>

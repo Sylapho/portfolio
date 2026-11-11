@@ -1,0 +1,52 @@
+---
+import Career from '../components/Career.astro';
+import Contact from '../components/Contact.astro';
+import Hero from '../components/Hero.astro';
+import OtherWorks from '../components/OtherWorks.astro';
+import ProjectShowcase from '../components/ProjectShowcase.astro';
+import { caseStudies } from '../data/projects';
+import { site } from '../data/site';
+import Base from '../layouts/Base.astro';
+import { cvLabel } from '../lib/cv';
+import { homeSchema } from '../lib/seo';
+
+const cv = cvLabel();
+---
+
+<Base title={site.seo.title} description={site.seo.description} path="/" jsonLd={homeSchema()}>
+  <Hero cvLabel={cv} />
+
+  <section id="projets" class="projects wrap" aria-labelledby="projects-title">
+    <div class="head">
+      <h2 class="section-title" id="projects-title">
+        Projets
+      </h2>
+      <p class="section-intro">
+        Deux applications utilisées en conditions réelles. Leurs études de cas commencent par les
+        faits clés, puis entrent dans l’architecture et les problèmes résolus.
+      </p>
+    </div>
+    <div class="list">
+      {caseStudies.map((study) => (
+        <ProjectShowcase study={study} />
+      ))}
+    </div>
+    <OtherWorks />
+  </section>
+
+  <Career />
+  <Contact cvLabel={cv} />
+</Base>
+
+<style>
+  .projects {
+    display: grid;
+    gap: var(--space-7);
+    padding-block: var(--space-8) 0;
+  }
+
+  .list {
+    display: grid;
+    gap: var(--space-6);
+  }
+</style>

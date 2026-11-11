@@ -1,0 +1,116 @@
+---
+/**
+ * Cadre d'appareil purement décoratif (navigateur ou téléphone) autour d'une capture réelle.
+ * Le contenu (l'image et son texte alternatif) est fourni par le slot.
+ */
+interface Props {
+  kind: 'browser' | 'phone';
+  /** Domaine affiché dans la barre d'adresse du cadre navigateur. */
+  url?: string;
+  class?: string;
+}
+
+const { kind, url, class: className } = Astro.props;
+---
+
+<div class:list={['device', `device--${kind}`, className]}>
+  {kind === 'browser' && (
+    <div class="chrome" aria-hidden="true">
+      <span class="lights">
+        <i />
+        <i />
+        <i />
+      </span>
+      {url && <span class="address">{url}</span>}
+    </div>
+  )}
+  {kind === 'phone' && <span class="notch" aria-hidden="true" />}
+  <div class="screen">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .device {
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: var(--shadow-device);
+  }
+
+  .screen :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* ---------- Navigateur ---------- */
+
+  .device--browser {
+    border-radius: var(--radius-md);
+    border: 1px solid rgb(0 0 0 / 0.08);
+  }
+
+  .chrome {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    height: 2.1rem;
+    padding-inline: var(--space-3);
+    background: #eef0f4;
+    border-bottom: 1px solid #dde1ea;
+  }
+
+  .lights {
+    display: flex;
+    gap: 0.35rem;
+  }
+
+  .lights i {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: #c6cbd6;
+  }
+
+  .address {
+    flex: 1;
+    max-width: 18rem;
+    margin-inline: auto;
+    padding: 0.15rem 0.75rem;
+    overflow: hidden;
+    border-radius: var(--radius-pill);
+    background: #fff;
+    color: #4f586b;
+    font-size: 0.72rem;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* ---------- Téléphone ---------- */
+
+  .device--phone {
+    padding: 0.45rem;
+    border-radius: 1.9rem;
+    background: #0e1426;
+  }
+
+  .device--phone .screen {
+    overflow: hidden;
+    border-radius: 1.5rem;
+    background: #fff;
+  }
+
+  .notch {
+    position: absolute;
+    top: 0.85rem;
+    left: 50%;
+    z-index: 1;
+    width: 28%;
+    height: 0.9rem;
+    border-radius: var(--radius-pill);
+    background: #0e1426;
+    translate: -50% 0;
+  }
+</style>

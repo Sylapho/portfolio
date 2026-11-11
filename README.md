@@ -1,242 +1,94 @@
 # Portfolio d'Arthur Dubos
 
-Portfolio professionnel de **Arthur Dubos**, développeur fullstack. Cette application statique
-présente ses projets, ses expériences, ses compétences et sa méthode de travail. La cible de
-production est [arthurdubos.fr](https://arthurdubos.fr).
+Site statique de [arthurdubos.fr](https://arthurdubos.fr) : une page d'accueil et une étude de cas
+indexable par projet principal. Contenu en français.
 
-Le contenu est rédigé en français et s'adresse en priorité aux équipes techniques, aux entreprises,
-aux recruteurs et aux autres développeurs.
+## Choix techniques
 
-## Principaux choix
+- **Astro**, rendu entièrement statique : chaque page est du HTML généré au build. Quelques Ko de
+  JavaScript au total (thème, copie de l'adresse, sommaire actif, visionneuse de captures, léger
+  effet de profondeur au pointeur) ; le contenu reste
+  lisible sans JS.
+- **TypeScript strict** (`astro/tsconfigs/strictest`), données de contenu typées dans `src/data/`.
+- **CSS natif** : styles scopés par composant (`scopedStyleStrategy: 'where'`, sans gain de
+  spécificité) et design tokens dans `src/styles/tokens.css`.
+- **Polices auto-hébergées** (Instrument Sans, une seule famille variable, sous-ensemble latin,
+  préchargée), aucune
+  requête tierce.
+- **Images** optimisées au build par `astro:assets` (AVIF, WebP, plusieurs largeurs).
+- **Transitions entre pages** natives (`@view-transition`), sans bibliothèque ; désactivées avec
+  `prefers-reduced-motion`.
 
-- React 19 et Vite pour une application statique légère, sans backend ni routage inutile ;
-- TypeScript en mode strict pour fiabiliser les composants et les sources de données ;
-- CSS Modules pour conserver des styles locaux, explicites et sans dépendance d'exécution ;
-- navigation par ancres afin de garder des URL simples et un déploiement statique universel ;
-- thème sombre et thème clair avec détection système, persistance locale et script anti-flash ;
-- Vitest, React Testing Library et `jest-axe` pour tester les comportements et l'accessibilité ;
-- ESLint en flat config, règles React Hooks et `jsx-a11y`, complétés par Prettier ;
-- métadonnées SEO, données structurées, sitemap, robots.txt et manifeste servis statiquement.
+## Démarrage
 
-## Stack
-
-| Domaine                | Outils                                                         |
-| ---------------------- | -------------------------------------------------------------- |
-| Interface              | React 19, TypeScript, CSS Modules                              |
-| Build et développement | Vite                                                           |
-| Qualité                | ESLint, typescript-eslint, jsx-a11y, Prettier                  |
-| Tests                  | Vitest, Testing Library, user-event, jest-dom, jest-axe, jsdom |
-| Intégration continue   | GitHub Actions, pnpm, Node.js 22                               |
-
-## Prérequis
-
-- Node.js 20.19+ (branche 20) ou 22.12+ ; Node.js 22 LTS est recommandé ;
-- pnpm 10, idéalement la version déclarée dans `package.json` ;
-- Git.
-
-Avec Corepack :
-
-```bash
-corepack enable
-corepack prepare pnpm@10.15.1 --activate
-```
-
-## Installation et lancement
+Prérequis : Node.js 22.23.4 ou plus récent et pnpm 10.
 
 ```bash
 pnpm install
-pnpm dev
+pnpm dev        # http://localhost:4321
 ```
 
-Vite indique l'adresse locale dans le terminal, généralement
-[http://localhost:5173](http://localhost:5173).
+> Avec Node.js 25 ou plus, Corepack n'est plus fourni : installer pnpm séparément ou utiliser
+> `npx pnpm@10.15.1 <commande>`.
 
-Le fichier `pnpm-lock.yaml` produit par l'installation doit être versionné : la CI installe les
-dépendances avec `--frozen-lockfile`.
-
-## Scripts
-
-| Commande            | Rôle                                                    |
-| ------------------- | ------------------------------------------------------- |
-| `pnpm dev`          | Lance le serveur Vite avec rechargement à chaud         |
-| `pnpm build`        | Vérifie TypeScript puis génère le build dans `dist/`    |
-| `pnpm preview`      | Sert localement le build de production                  |
-| `pnpm lint`         | Exécute ESLint et refuse les avertissements             |
-| `pnpm typecheck`    | Vérifie les projets TypeScript sans générer de fichiers |
-| `pnpm test`         | Lance Vitest en mode interactif                         |
-| `pnpm test:run`     | Exécute une passe de tests, adaptée à la CI             |
-| `pnpm format`       | Formate les fichiers pris en charge par Prettier        |
-| `pnpm format:check` | Vérifie le formatage sans modifier les fichiers         |
-
-Avant une proposition de changement :
-
-```bash
-pnpm format:check
-pnpm lint
-pnpm typecheck
-pnpm test:run
-pnpm build
-```
+| Commande            | Rôle                                                   |
+| ------------------- | ------------------------------------------------------ |
+| `pnpm dev`          | Serveur de développement                               |
+| `pnpm build`        | `astro check` puis génération du site dans `dist/`     |
+| `pnpm preview`      | Sert le build de production                            |
+| `pnpm typecheck`    | Vérification TypeScript des fichiers `.ts` et `.astro` |
+| `pnpm lint`         | ESLint (TypeScript, Astro, jsx-a11y), zéro warning     |
+| `pnpm test:run`     | Tests Vitest                                           |
+| `pnpm format:check` | Vérification Prettier                                  |
 
 ## Structure
 
 ```text
-.
-├── .github/workflows/ci.yml  # Contrôles automatisés
-├── public/
-│   ├── cv/                   # Emplacement documenté du CV
-│   ├── favicon.svg
-│   ├── manifest.webmanifest
-│   ├── robots.txt
-│   └── sitemap.xml
-├── src/
-│   ├── app/                  # Composition principale et tests de l'application
-│   ├── components/
-│   │   ├── layout/           # En-tête et pied de page
-│   │   ├── navigation/       # Navigation basse et sélecteur de thème
-│   │   ├── sections/         # Sections métier de la page
-│   │   └── ui/               # Composants d'interface partagés et tests ciblés
-│   ├── config/               # Informations personnelles centralisées
-│   ├── data/                 # Projets, expériences et compétences typés
-│   ├── hooks/                # Comportements partagés, dont le thème
-│   ├── styles/               # Fondations visuelles et variables globales
-│   ├── test/                 # Configuration globale de Vitest
-│   ├── types/                # Types métier partagés
-│   ├── utils/                # Utilitaires de navigation
-│   └── main.tsx              # Point d'entrée React
-├── index.html                # Métadonnées SEO et script anti-flash
-├── vite.config.ts
-└── tsconfig*.json
+src/
+├── assets/projects/   # Captures réelles (générées par le dépôt du projet, données fictives)
+├── components/        # Hero, ProjectShowcase, Device, Receipt, Career, Contact…
+├── data/              # site.ts, projects.ts, career.ts : tout le contenu éditorial
+├── layouts/Base.astro # <head>, SEO, Open Graph, JSON-LD, script anti-flash du thème
+├── lib/               # Chemins des projets, SEO, taille du CV, rendu du ticket ESC/POS
+├── pages/             # index, projets/[slug], 404, sitemap.xml
+├── scripts/           # Scripts client : thème, copie d'adresse, sommaire
+└── styles/            # tokens.css, global.css
+tests/                 # Contenu, ticket, SEO, rendu des pages + axe-core
+scripts/og/            # Génération des images Open Graph
+public/                # CV, favicon, manifeste, robots.txt, images OG
 ```
 
-L'application reste volontairement organisée par responsabilités. Les textes structurés et les
-informations modifiables ne doivent pas être dupliqués dans les composants.
+## Modifier le contenu
 
-## Modifier les informations personnelles
+- **Coordonnées, accroche, SEO** : `src/data/site.ts`.
+- **Études de cas et autres travaux** : `src/data/projects.ts`. Le type `CaseStudy` impose chaque
+  rubrique (contexte, réalisation, architecture, problèmes, résultats, outils). Une nouvelle étude de
+  cas génère automatiquement sa page, son entrée de sitemap et ses données structurées.
+- **Parcours et compétences** : `src/data/career.ts`.
 
-Les informations utilisées par l'interface sont centralisées dans `src/config/site.ts`. Les champs
-suivants doivent être vérifiés avant une mise en production :
+Règle éditoriale : chaque fait doit pouvoir être vérifié dans le dépôt du projet, son historique
+Git ou une source fournie. Les tests refusent les textes vides et quelques formulations creuses.
 
-- `linkedinUrl` : URL LinkedIn exacte, sans valeur inventée ;
-- `email` : adresse à utiliser pour le lien `mailto:` ;
-- `cvPath` et `cvAvailable` : chemin et disponibilité réelle du CV.
+## CV
 
-Le profil GitHub actuel est [github.com/Sylapho](https://github.com/Sylapho) et l'URL de production
-est `https://arthurdubos.fr`.
+Le fichier servi est `public/cv/arthur-dubos-cv-ats.pdf` (généré par `scripts/build_cv.py`). Sa
+taille affichée est calculée au build ; le build et les tests échouent si le fichier manque.
 
-Vite injecte le nom, le rôle, la description SEO, le domaine et le profil GitHub de cette
-configuration dans `index.html` pendant le développement et le build. Après une modification du
-domaine, vérifier aussi les fichiers publics statiques qui ne passent pas par cette transformation :
+## Images Open Graph
 
-- `public/robots.txt` et `public/sitemap.xml` pour le domaine ;
-- `public/manifest.webmanifest` pour le nom, les couleurs et la description.
+`public/og/default.png` et `public/og/samhain-pos.png` sont générées par
+`python scripts/og/render_og.py` (Playwright pour Python requis). L'image de l'étude de cas Les
+Cocottes de Diane est dérivée de sa capture au build.
 
-## Ajouter ou modifier un projet
+## Déploiement (Vercel)
 
-Les projets sont déclarés dans la source de données typée du dossier `src/data/`. Pour ajouter un
-projet :
+- Framework détecté : Astro, commande `pnpm build`, dossier `dist`.
+- `vercel.json` active `cleanUrls` (`/projets/samhain-pos` sert `samhain-pos.html`), ajoute des
+  en-têtes de sécurité et un cache long sur `/_astro/*` (fichiers hachés).
+- Après déploiement, soumettre `https://arthurdubos.fr/sitemap.xml` dans Google Search Console.
 
-1. reprendre le type existant au lieu d'ajouter des champs informels dans un composant ;
-2. fournir un titre, des descriptions factuelles, un statut et les technologies utiles ;
-3. renseigner uniquement les liens vers un dépôt ou une démonstration réellement disponibles ;
-4. préciser les défis, résultats ou apprentissages vérifiables ;
-5. indiquer explicitement si le projet est principal ou bientôt disponible ;
-6. ajouter l'illustration locale avec des dimensions connues et une alternative pertinente, ou la
-   marquer comme décorative.
+## Qualité
 
-Un projet en cours ne doit pas être présenté comme achevé. Les cartes « bientôt disponible » restent
-sobres et ne doivent pas servir à remplir artificiellement la page.
-
-## Ajouter le CV
-
-1. générer le PDF final sous `public/cv/arthur-dubos-cv-ats.pdf` avec
-   `scripts/build_cv.py` ;
-2. vérifier son poids, son accessibilité et ses métadonnées ;
-3. passer `cvAvailable` à `true` dans `src/config/site.ts` ;
-4. tester le téléchargement dans le build de production.
-
-Tant que le PDF n'existe pas, la configuration doit conserver `cvAvailable: false` afin que
-l'interface n'affiche aucun lien cassé. Le dossier `public/cv/` peut être créé au moment d’y déposer
-le document final ; aucun faux PDF ni fichier d’instructions n’est publié avec le site.
-
-## Thèmes
-
-Le script inline de `index.html` s'exécute avant React pour éviter l'apparition du mauvais thème.
-Il :
-
-1. lit la clé `arthur-dubos-theme` dans `localStorage` ;
-2. accepte uniquement `light` ou `dark` ;
-3. utilise `prefers-color-scheme` en l'absence de choix ;
-4. applique le résultat à `data-theme` sur l'élément `html`.
-
-Le hook React et les tests doivent utiliser exactement la même clé et le même attribut. Les
-transitions visuelles doivent rester désactivées lorsque `prefers-reduced-motion: reduce` est actif.
-
-## Tests et accessibilité
-
-Les tests privilégient les comportements observables : identité principale, navigation par ancres,
-projet principal, configuration des liens, disponibilité du CV et changement de thème. La
-configuration `src/test/setup.ts` active `jest-dom` et prépare les API du navigateur simulé ; le test
-d'accessibilité appelle `jest-axe` directement.
-
-Les vérifications automatisées ne remplacent pas une revue manuelle. Avant publication, contrôler au
-minimum :
-
-- l'ordre de tabulation, le lien d'évitement et la visibilité du focus ;
-- les noms accessibles des contrôles et la structure des titres ;
-- les contrastes dans les deux thèmes ;
-- l'affichage à 320, 375, 768, 1024 et 1440 px ;
-- les zones tactiles et la navigation basse sur un écran de faible hauteur ;
-- le rendu avec mouvement réduit et JavaScript/storage restreint ;
-- Lighthouse et, si possible, un lecteur d'écran.
-
-## SEO et domaine
-
-La configuration fournie cible exclusivement `https://arthurdubos.fr` :
-
-- URL canonique et données structurées dans `index.html` ;
-- indexation autorisée dans `public/robots.txt` ;
-- page d'accueil déclarée dans `public/sitemap.xml` ;
-- manifeste et favicon sans ressource externe.
-
-Le site utilise une seule page et des ancres : aucune règle de réécriture propre à un routeur client
-n'est requise. Après le premier déploiement, vérifier la propriété du domaine dans Google Search
-Console et soumettre `https://arthurdubos.fr/sitemap.xml`.
-
-## Build et déploiement
-
-Créer puis tester le build :
-
-```bash
-pnpm build
-pnpm preview
-```
-
-Le dossier `dist/` peut être servi par Vercel, Netlify, Cloudflare Pages, GitHub Pages avec domaine
-personnalisé, ou par un serveur web classique. Réglages génériques :
-
-- commande de build : `pnpm build` ;
-- dossier publié : `dist` ;
-- version Node.js : 22 ;
-- aucune variable d'environnement nécessaire pour la première version.
-
-Pour un domaine personnalisé, ajouter `arthurdubos.fr` dans la plateforme choisie, suivre ses
-instructions DNS, activer HTTPS puis tester les variantes avec et sans `www`. Une seule variante
-doit être canonique et l'autre redirigée de façon permanente.
-
-## Intégration continue
-
-Le workflow `.github/workflows/ci.yml` s'exécute sur les pull requests et les pushes vers `main`
-ou `master`. Elle installe les dépendances de manière reproductible puis contrôle le formatage, le
-lint, TypeScript, les tests et le build. Aucun déploiement automatique n'est inclus.
-
-## Informations encore attendues
-
-- URL LinkedIn exacte d'Arthur Dubos ;
-- adresse électronique publique ;
-- fichier PDF final du CV ;
-- éventuellement une image sociale raster de 1200 × 630 px si une carte Open Graph illustrée est
-  souhaitée.
-
-Ces valeurs doivent rester absentes ou explicitement indisponibles tant qu'elles n'ont pas été
-fournies.
+La CI (`.github/workflows/ci.yml`) exécute formatage, lint, typecheck, tests et build sur chaque pull
+request. Les tests de rendu passent axe-core sur chaque page (le contraste est vérifié séparément
+dans un navigateur réel, voir `.ui-design/` en local).

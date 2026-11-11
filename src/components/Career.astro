@@ -1,0 +1,320 @@
+---
+import { education, experiences, exploring, skillDomains } from '../data/career';
+import { site } from '../data/site';
+
+interface TimelineEntry {
+  year: number;
+  kind: 'Stage' | 'Diplôme';
+  title: string;
+  subtitle: string;
+  summary: string;
+  work: readonly string[];
+  context: string | null;
+  stack: readonly string[];
+}
+
+const fromExperience = (experience: (typeof experiences)[number]): TimelineEntry => ({
+  year: experience.year,
+  kind: 'Stage',
+  title: experience.organization,
+  subtitle: `${experience.role}, ${experience.period.toLowerCase()}`,
+  summary: experience.summary,
+  work: experience.work,
+  context: experience.context,
+  stack: experience.stack,
+});
+
+// Tri par année décroissante ; le tri est stable, donc à année égale l'ordre des données est gardé
+// (le stage de janvier à juin 2025 avant le diplôme de 2025).
+const educationEntry: TimelineEntry = {
+  year: education.year,
+  kind: 'Diplôme',
+  title: education.degree,
+  subtitle: education.institution,
+  summary: `Diplôme obtenu en ${education.year}.`,
+  work: [],
+  context: null,
+  stack: [],
+};
+const entries = [...experiences.map(fromExperience), educationEntry].sort(
+  (a, b) => b.year - a.year,
+);
+---
+
+<section class="career wrap" id="parcours" aria-labelledby="career-title">
+  <div class="head">
+    <h2 class="section-title" id="career-title">
+      Parcours
+    </h2>
+    <div class="about">
+      {site.about.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+    </div>
+  </div>
+
+  <ol
+    class="timeline"
+    role="list"
+    aria-label="Expériences et formation, de la plus récente à la plus ancienne"
+  >
+    {entries.map((entry) => (
+      <li class="entry reveal">
+        <div class="when">
+          <span class="year">{entry.year}</span>
+          <span class="kind">{entry.kind}</span>
+        </div>
+        <div class="card">
+          <h3 class="org">{entry.title}</h3>
+          <p class="role">{entry.subtitle}</p>
+          <p>{entry.summary}</p>
+          {entry.work.length > 0 && (
+            <ul class="work">
+              {entry.work.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+          {entry.context && <p class="context">{entry.context}</p>}
+          {entry.stack.length > 0 && (
+            <ul role="list" class="chips" aria-label={`Outils chez ${entry.title}`}>
+              {entry.stack.map((tool) => (
+                <li>{tool}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<section class="skills wrap" aria-labelledby="skills-title">
+  <div class="head">
+    <h2 class="section-title" id="skills-title">
+      Ce que j’utilise
+    </h2>
+    <p class="section-intro">
+      Classé par domaine, avec les projets où chaque outil a servi en conditions réelles.
+    </p>
+  </div>
+  <ul role="list" class="domains">
+    {skillDomains.map((domain) => (
+      <li class="domain reveal">
+        <h3 class="domain-name">{domain.name}</h3>
+        <p class="domain-text">{domain.description}</p>
+        <ul role="list" class="chips" aria-label={`Outils : ${domain.name}`}>
+          {domain.tools.map((tool) => (
+            <li>{tool}</li>
+          ))}
+        </ul>
+        <p class="proven">
+          Utilisé dans{' '}
+          {domain.provenIn.map((project, index) => (
+            <>
+              {index > 0 && ' et '}
+              <a href={project.href}>{project.label}</a>
+            </>
+          ))}
+        </p>
+      </li>
+    ))}
+  </ul>
+  <p class="exploring">
+    <span class="pill">En exploration</span>
+    {exploring.join(', ')}, sans en faire mon cœur de métier.
+  </p>
+</section>
+
+<style>
+  .career,
+  .skills {
+    display: grid;
+    gap: var(--space-7);
+    padding-block: var(--space-9) 0;
+  }
+
+  .head {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .about {
+    display: grid;
+    gap: var(--space-3);
+    max-width: 40rem;
+    color: var(--color-muted);
+    font-size: var(--step-1);
+    line-height: 1.55;
+  }
+
+  /* ---------- Frise ---------- */
+
+  .timeline {
+    position: relative;
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .entry {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .when {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+  }
+
+  .year {
+    font-size: var(--step-3);
+    font-weight: 650;
+    letter-spacing: var(--tracking-display);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kind {
+    padding: 0.15rem 0.6rem;
+    border-radius: var(--radius-pill);
+    background: var(--accent-soft);
+    color: var(--accent-soft-ink);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .card {
+    display: grid;
+    gap: var(--space-3);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    box-shadow: var(--shadow-card);
+  }
+
+  .org {
+    font-size: var(--step-2);
+    font-weight: 650;
+  }
+
+  .role {
+    color: var(--color-muted);
+    font-size: var(--step--1);
+  }
+
+  .work {
+    display: grid;
+    gap: var(--space-1);
+    padding-inline-start: 1.2em;
+  }
+
+  .work li::marker {
+    color: var(--color-accent);
+  }
+
+  .context {
+    justify-self: start;
+    padding: 0.5rem 0.85rem;
+    border-radius: var(--radius-md);
+    background: var(--color-surface-2);
+    font-weight: 550;
+    font-size: var(--step--1);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .chips li {
+    padding: 0.25rem 0.7rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-2);
+    font-size: 0.8125rem;
+    font-weight: 550;
+  }
+
+  /* ---------- Domaines ---------- */
+
+  .domains {
+    display: grid;
+    gap: var(--gutter);
+  }
+
+  .domain {
+    display: grid;
+    grid-template-rows: auto 1fr auto auto;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    box-shadow: var(--shadow-card);
+  }
+
+  .domain-name {
+    font-size: var(--step-1);
+    font-weight: 650;
+  }
+
+  .domain-text {
+    color: var(--color-muted);
+    font-size: var(--step--1);
+    line-height: 1.55;
+  }
+
+  .proven {
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-line);
+    color: var(--color-muted);
+    font-size: 0.8125rem;
+  }
+
+  .proven a {
+    display: inline-block;
+    padding-block: 0.15rem;
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .exploring {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--color-muted);
+  }
+
+  @media (min-width: 48rem) {
+    .entry {
+      grid-template-columns: 10rem minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+
+    .when {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-2);
+      position: sticky;
+      top: 6rem;
+      align-self: start;
+    }
+
+    .domains {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .career .head {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      align-items: start;
+    }
+
+    .domains {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

@@ -1,0 +1,190 @@
+---
+import { sideProjects } from '../data/projects';
+
+import Icon from './Icon.astro';
+
+// Teinte et icône propres à chaque petit projet, dans l'ordre des données.
+const looks = [
+  { tint: 'mint', icon: 'file' },
+  { tint: 'lilac', icon: 'play' },
+  { tint: 'sky', icon: 'box' },
+] as const;
+---
+
+<section class="others" aria-labelledby="others-title">
+  <div class="head">
+    <h3 class="heading" id="others-title">
+      Autres projets
+    </h3>
+    <p class="intro">
+      Des projets personnels plus petits, à des stades différents. Leur état est indiqué tel quel.
+    </p>
+  </div>
+  <ul role="list" class="grid">
+    {sideProjects.map((project, index) => {
+      const look = looks[index % looks.length] ?? looks[0];
+      return (
+        <li class:list={['card', `card--${look.tint}`, 'reveal']}>
+          <span class="badge" aria-hidden="true">
+            <Icon name={look.icon} />
+          </span>
+          <h4 class="name">
+            <a href={project.repositoryUrl}>
+              {project.title}
+              <span class="visually-hidden"> (dépôt GitHub)</span>
+            </a>
+          </h4>
+          <p class="description">{project.description}</p>
+          <p class="status">{project.status}</p>
+          <ul role="list" class="stack" aria-label={`Outils de ${project.title}`}>
+            {project.stack.map((tool) => (
+              <li>{tool}</li>
+            ))}
+          </ul>
+        </li>
+      );
+    })}
+  </ul>
+</section>
+
+<style>
+  .others {
+    display: grid;
+    gap: var(--space-6);
+    margin-top: var(--space-9);
+  }
+
+  .head {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .heading {
+    font-size: var(--step-3);
+    font-weight: 650;
+    letter-spacing: var(--tracking-display);
+  }
+
+  .intro {
+    color: var(--color-muted);
+  }
+
+  .grid {
+    display: grid;
+    gap: var(--gutter);
+  }
+
+  .card {
+    --tint: var(--color-surface-2);
+    --tint-ink: var(--color-text);
+    position: relative;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto auto;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    box-shadow: var(--shadow-card);
+    transition:
+      transform var(--duration-base) var(--ease-out),
+      box-shadow var(--duration-base) var(--ease-out);
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .card--mint {
+    --tint: var(--tint-mint);
+    --tint-ink: var(--tint-mint-ink);
+  }
+
+  .card--lilac {
+    --tint: var(--tint-lilac);
+    --tint-ink: var(--tint-lilac-ink);
+  }
+
+  .card--sky {
+    --tint: var(--tint-sky);
+    --tint-ink: var(--tint-sky-ink);
+  }
+
+  .badge {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-md);
+    background: var(--tint);
+    color: var(--tint-ink);
+  }
+
+  .badge :global(.icon) {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  .name {
+    font-size: var(--step-2);
+    font-weight: 650;
+  }
+
+  /* Toute la carte est cliquable via le lien du titre (cible étendue). */
+  .name a {
+    text-decoration: none;
+  }
+
+  .name a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .name a:focus-visible {
+    outline: none;
+  }
+
+  .name a:focus-visible::after {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  .description {
+    color: var(--color-muted);
+    font-size: var(--step--1);
+    line-height: 1.55;
+  }
+
+  .status {
+    justify-self: start;
+    padding: 0.2rem 0.65rem;
+    border-radius: var(--radius-pill);
+    background: var(--tint);
+    color: var(--tint-ink);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+    color: var(--color-muted);
+    font-size: 0.8125rem;
+    font-weight: 550;
+  }
+
+  @media (min-width: 48rem) {
+    .head {
+      grid-template-columns: 1fr 1fr;
+      align-items: end;
+    }
+
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

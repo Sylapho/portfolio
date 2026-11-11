@@ -1,0 +1,128 @@
+---
+import fontUrl from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-standard-normal.woff2?url';
+
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { site } from '../data/site';
+import { absoluteUrl } from '../lib/seo';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Chemin de la page, ex. « / » ou « /projets/samhain-pos ». */
+  path: string;
+  ogImage?: { src: string; width: number; height: number; alt: string };
+  ogType?: 'website' | 'article';
+  jsonLd: Record<string, unknown>;
+  /** Exclut la page de l'index (page 404). */
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  path,
+  ogImage,
+  ogType = 'website',
+  jsonLd,
+  noindex = false,
+} = Astro.props;
+const canonical = absoluteUrl(path);
+const image = ogImage ?? {
+  src: '/og/default.png',
+  width: 1200,
+  height: 630,
+  alt: `${site.name}, ${site.role}`,
+};
+const imageUrl = absoluteUrl(image.src);
+
+const unicodeRange =
+  'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD';
+// Une seule famille variable (graisse et chasse), sous-ensemble latin, préchargée.
+const fontFaces = `@font-face{font-family:'Instrument Sans Variable';font-style:normal;font-display:swap;font-weight:400 700;font-stretch:75% 100%;src:url(${fontUrl}) format('woff2');unicode-range:${unicodeRange}}`;
+---
+
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f4f5f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0f1c" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={fontFaces} />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={`Portfolio d’${site.name}`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content={String(image.width)} />
+    <meta property="og:image:height" content={String(image.height)} />
+    <meta property="og:image:alt" content={image.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <!-- Applique le thème avant le premier rendu pour éviter un flash. -->
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        try {
+          const saved = window.localStorage.getItem('arthur-dubos-theme');
+          if (saved === 'light' || saved === 'dark') theme = saved;
+        } catch {
+          // Stockage bloqué : on garde la préférence système.
+        }
+        root.dataset.theme = theme;
+        root.classList.add('js');
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">
+      Aller au contenu
+    </a>
+    <SiteHeader />
+    <main id="contenu" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    inset-block-start: var(--space-3);
+    inset-inline-start: var(--space-3);
+    z-index: 100;
+    padding: var(--space-3) var(--space-5);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 650;
+    border-radius: var(--radius-pill);
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus-visible {
+    transform: none;
+    outline-color: var(--color-text);
+  }
+
+  main:focus {
+    outline: none;
+  }
+</style>

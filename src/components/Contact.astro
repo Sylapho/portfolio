@@ -1,0 +1,216 @@
+---
+import { site } from '../data/site';
+
+import Icon from './Icon.astro';
+
+interface Props {
+  cvLabel: string;
+}
+
+const { cvLabel } = Astro.props;
+const [mailbox, domain] = site.email.split('@');
+const handle = (url: string): string =>
+  new URL(url).pathname.replaceAll('/', ' ').trim().split(' ').at(-1) ?? '';
+---
+
+<section class="wrap contact-wrap" id="contact" aria-labelledby="contact-title">
+  <div class="contact reveal" data-surface="accent">
+    <div class="text">
+      <h2 class="title" id="contact-title">
+        Un poste ou un projet à discuter ?
+      </h2>
+      <p class="prompt">Le plus simple est de m’écrire, ou de passer par LinkedIn.</p>
+    </div>
+
+    <div class="mail">
+      <a class="email" href={`mailto:${site.email}`}>
+        <Icon name="mail" />
+        <span>
+          {mailbox}
+          <wbr />@{domain}
+        </span>
+      </a>
+      <p class="copy-row">
+        <button class="copy" type="button" data-copy-email={site.email} hidden>
+          <Icon name="copy" />
+          Copier l’adresse
+        </button>
+        <span class="copy-status" role="status" aria-live="polite"></span>
+      </p>
+    </div>
+
+    <ul class="links" role="list">
+      <li>
+        <a href={site.githubUrl}>
+          <Icon name="github" />
+          <span>
+            GitHub <span class="meta">{handle(site.githubUrl)}</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href={site.linkedinUrl}>
+          <Icon name="linkedin" />
+          <span>
+            LinkedIn <span class="meta">{handle(site.linkedinUrl)}</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href={site.cvPath} download>
+          <Icon name="download" />
+          <span>
+            CV <span class="meta">{cvLabel}</span>
+          </span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<script>
+  import { initCopyEmail } from '../scripts/copy-email';
+
+  initCopyEmail();
+</script>
+
+<style>
+  .contact-wrap {
+    padding-block: var(--space-9);
+  }
+
+  .contact {
+    display: grid;
+    gap: var(--space-6);
+    padding: clamp(1.75rem, 5vw, 4rem);
+    border-radius: var(--radius-xl);
+    background:
+      radial-gradient(90% 120% at 0% 0%, rgb(255 255 255 / 0.16) 0%, transparent 55%),
+      var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .title {
+    max-width: 18ch;
+    font-size: var(--step-4);
+    font-weight: 650;
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
+    font-stretch: 88%;
+  }
+
+  .prompt {
+    margin-top: var(--space-3);
+    font-size: var(--step-1);
+    opacity: 0.9;
+  }
+
+  .mail {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .email {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: var(--space-3);
+    max-width: 100%;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius-lg);
+    background: var(--color-on-accent);
+    color: var(--color-accent);
+    font-size: clamp(1rem, 0.7rem + 1.5vw, 1.6rem);
+    font-weight: 650;
+    letter-spacing: var(--tracking-heading);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .email:hover {
+    transform: translateY(-2px);
+  }
+
+  .copy-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 2.75rem;
+  }
+
+  .copy {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid currentColor;
+    background: transparent;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .copy:hover {
+    background: rgb(255 255 255 / 0.14);
+  }
+
+  .copy[hidden] {
+    display: none;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.875rem;
+    padding: 0.5rem 1.1rem;
+    border-radius: var(--radius-pill);
+    background: rgb(255 255 255 / 0.12);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .links a:hover {
+    background: rgb(255 255 255 / 0.22);
+  }
+
+  .meta {
+    font-weight: 450;
+    opacity: 0.85;
+  }
+
+  /* En thème sombre, l'accent est clair : les voiles blancs deviennent des voiles sombres. */
+  :global([data-theme='dark']) .links a,
+  :global([data-theme='dark']) .copy:hover {
+    background: rgb(12 15 28 / 0.1);
+  }
+
+  :global([data-theme='dark']) .links a:hover {
+    background: rgb(12 15 28 / 0.18);
+  }
+
+  @media (min-width: 64rem) {
+    .contact {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      align-items: end;
+      column-gap: var(--space-8);
+    }
+
+    .links {
+      grid-column: 1 / -1;
+      padding-top: var(--space-5);
+      border-top: 1px solid rgb(255 255 255 / 0.25);
+    }
+  }
+</style>
