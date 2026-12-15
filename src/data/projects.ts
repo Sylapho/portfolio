@@ -109,7 +109,7 @@ const cocottes = {
   ],
   cover: {
     src: shopCatalog,
-    alt: 'Catalogue de la boutique : catégories de produits en pastilles, liste de bocaux avec prix et boutons Ajouter, en-tête lie-de-vin.',
+    alt: 'Catalogue de la boutique : champ de recherche, catégories de produits en pastilles et grille de produits, sur fond rose pâle.',
     caption: `Boutique, catalogue. ${demoData}`,
   },
   gallery: [
@@ -130,7 +130,7 @@ const cocottes = {
     },
     {
       src: boDashboard,
-      alt: 'Tableau de bord du back-office avec menu latéral lie-de-vin et indicateurs du jour.',
+      alt: 'Tableau de bord du back-office : menu latéral, indicateurs du jour et liste des commandes à traiter.',
       caption: 'Back-office, tableau de bord.',
     },
     {
