@@ -6,7 +6,7 @@
   "description": "Portfolio professionnel d'Arthur Dubos, développeur fullstack.",
   "homepage": "https://arthurdubos.fr",
   "engines": {
-    "node": ">=22.23.4",
+    "node": "24.x",
     "pnpm": ">=10.0.0"
   },
   "packageManager": "pnpm@10.15.1",
